@@ -1196,29 +1196,12 @@ export class EmberEngine {
         ctx.fillText('W', ox - crossR - 14, oy);
       }
 
-      // Pinned ignition origin core with subtle living-ember breathing pulse
-      const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.0024);
-      const glowR = (10 + pulse * 6) * Math.min(1.6, Math.sqrt(z));
-      const coreGrad = ctx.createRadialGradient(ox, oy, 0.5, ox, oy, glowR);
-      coreGrad.addColorStop(0, 'rgba(254, 243, 199, 0.85)');
-      coreGrad.addColorStop(0.35, 'rgba(249, 115, 22, 0.32)');
-      coreGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
-      ctx.globalAlpha = a;
-      ctx.fillStyle = coreGrad;
-      ctx.beginPath();
-      ctx.arc(ox, oy, glowR, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.globalAlpha = a * 0.95;
+      // Static pinned ignition origin dot (no pulsing glow or ring)
+      ctx.globalAlpha = a * 0.85;
       ctx.fillStyle = '#FEF3C7';
       ctx.beginPath();
-      ctx.arc(ox, oy, 2.4, 0, Math.PI * 2);
+      ctx.arc(ox, oy, 2, 0, Math.PI * 2);
       ctx.fill();
-      ctx.globalAlpha = a * (0.24 + 0.16 * pulse);
-      ctx.beginPath();
-      ctx.arc(ox, oy, 6.5 + pulse * 2.2, 0, Math.PI * 2);
-      ctx.strokeStyle = '#F97316';
-      ctx.stroke();
     }
     ctx.restore();
   }
