@@ -871,10 +871,11 @@ export default function App() {
         <div className="mt-4 space-y-3 text-xs leading-relaxed text-slate-300">
           <p>
             <strong className="text-white">Historical Event Totals:</strong> Ignition coordinates, start dates, active durations,
-            and final burned areas (ha) reflect documented records across 65 global megafires (2002–2025).
+            and final burned areas (ha) combine 65 curated megafires with 317 USFS/USGS MTBS (≥ 45k ac), 98 NASA EONET, and 3
+            Copernicus EFFIS events (483 non-duplicative global wildfires, 2002–2026).
           </p>
           <p>
-            <strong className="text-white">Isochrone Geometry (Area-Constrained FBP Model):</strong> 12 nested progression rings
+            <strong className="text-white">Isochrone Geometry (Area-Constrained FBP Model):</strong> Nested progression rings
             are synthesized around the pinned ignition origin using the Alexander (1985) / Canadian FBP System Length-to-Breadth
             elliptical relation coupled with synoptic wind-shift vectors, scaled so each ring&apos;s enclosed polygon area exactly
             matches cumulative burned hectares.
@@ -891,6 +892,36 @@ export default function App() {
             radiative power (MODIS/VIIRS scale); dry biomass consumption uses Wooster et al. (2005) (0.368 kg MJ⁻¹ FRE).
             Severity provenance is attributed regionally: <em>MTBS</em> (US), <em>NBAC</em> (Canada), <em>FESM</em> (Australia),
             <em>EFFIS</em> (Mediterranean), and <em>Landsat dNBR</em> (Global).
+          </p>
+          <p className="border-t border-white/10 pt-2.5 text-slate-400">
+            <strong className="text-slate-200">Inspiration & Sibling Series:</strong> Inspired by{' '}
+            <a
+              href="https://dominicroye.github.io/shapes-of-rivers/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-orange-300 underline decoration-orange-300/30 underline-offset-2 hover:text-orange-200"
+            >
+              Shapes of Rivers
+            </a>{' '}
+            by Dominic Royé. Part of the same series as{' '}
+            <a
+              href="https://rigal-dev.github.io/Vortex/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-slate-200 underline decoration-white/25 underline-offset-2 hover:text-white"
+            >
+              Vortex
+            </a>{' '}
+            (cyclones) and{' '}
+            <a
+              href="https://rigal-dev.github.io/Deluge/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-slate-200 underline decoration-white/25 underline-offset-2 hover:text-white"
+            >
+              Deluge
+            </a>{' '}
+            (floods).
           </p>
         </div>
       </dialog>

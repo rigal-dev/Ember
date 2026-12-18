@@ -2,7 +2,7 @@
   "name": "ember",
   "private": true,
   "version": "1.0.0",
-  "description": "Ember: Morphology of Global Wildfires. Interactive visualization of wildfire isochrone expansion, Fire Radiative Power (NASA FIRMS), burn severity (MTBS), and meteorological forcing (ERA5 / NCEP Reanalysis).",
+  "description": "Ember: Morphology of Global Wildfires — interactive visualization of 483 global wildfires (2002–2026) from NASA FIRMS, MTBS, EONET, EFFIS, and ERA5 Reanalysis.",
   "keywords": [
     "wildfires",
     "isochrones",
