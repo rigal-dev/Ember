@@ -2,7 +2,7 @@
 
 An interactive meteorological visualization of **global megafire spread morphology, Fire Radiative Power, burn severity, and fire-weather forcing (2002–2025)**. Inspired by [Vortex: Shapes of Cyclones](https://rigal-dev.github.io/Vortex/), Ember pins every wildfire at its ignition origin and reveals how wind-driven Foehn runs, pyrocumulonimbus (PyroCb) plumes, cold-front wind shifts, and multi-week drought campaigns carve distinct spatial and temporal signatures.
 
-**Live demo:** https://rigalt.github.io/Ember/
+**Live demo:** https://rigal-dev.github.io/Ember/
 
 ## Analytical Views
 

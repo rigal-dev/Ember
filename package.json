@@ -16,9 +16,9 @@
     "canvas",
     "react"
   ],
-  "homepage": "https://rigalt.github.io/Ember/",
-  "repository": { "type": "git", "url": "git+https://github.com/Rigalt/Ember.git" },
-  "bugs": { "url": "https://github.com/Rigalt/Ember/issues" },
+  "homepage": "https://rigal-dev.github.io/Ember/",
+  "repository": { "type": "git", "url": "git+https://github.com/rigal-dev/Ember.git" },
+  "bugs": { "url": "https://github.com/rigal-dev/Ember/issues" },
   "type": "module",
   "scripts": {
     "dev": "vite",
