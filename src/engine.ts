@@ -991,8 +991,7 @@ export class EmberEngine {
     const colorBy = this.view?.colorBy ?? 'frp';
     const progress = this.view?.progress ?? 1;
     const showWx = this.view?.showWeatherOverlay ?? true;
-    const showDirVec = this.view?.showDirectionVectors ?? false;
-    const showVenation = this.view?.showVenation ?? true;
+    const showVenation = this.view?.showVenation ?? false;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over';
@@ -1073,7 +1072,6 @@ export class EmberEngine {
         dimMul,
         baseScale,
         showVenation,
-        showDirVec,
         focusFire,
       );
       if (clipSplit) ctx.restore();
@@ -1460,7 +1458,6 @@ export class EmberEngine {
     dimMul: number,
     baseScale: number,
     showVenation: boolean,
-    showDirVec: boolean,
     focusFire: Prepared | null,
   ): void {
     const { ctx } = this;
@@ -1544,46 +1541,9 @@ export class EmberEngine {
         if (showVenation) {
           this.drawFireVenationMorphed(p, maxIdx, pose, colorBy, isoBaseA, false);
         }
-        if (showDirVec) {
-          const [vx, vy, vecCol] = this.directionVectorEnd(p, maxIdx, g, pose, wd);
-          ctx.strokeStyle = vecCol;
-          ctx.lineWidth = 0.85;
-          ctx.globalAlpha = Math.min(0.45, baseVis * wIso * (0.14 + 0.14 * this.intensity));
-          ctx.beginPath();
-          ctx.moveTo(pose.ax, pose.ay);
-          ctx.lineTo(vx, vy);
-          ctx.stroke();
-        }
       }
     }
     ctx.restore();
-  }
-
-  /** Computes the screen endpoint & color for a fire's active Shape Direction vector (Wind / End point / Initial). */
-  private directionVectorEnd(
-    p: Prepared,
-    maxIdx: number,
-    g: Geo,
-    pose: MorphPose,
-    wd: number[],
-  ): [number, number, string] {
-    const { z } = this.cam;
-    if (wd[0] >= 0.5) {
-      // Wind: prevailing ERA5 wind direction, length proportional to peak wind speed
-      const ang = (p.w.prevailing_deg * Math.PI) / 180 + pose.rot;
-      const len = (22 + (p.w.peak_wind_kmh / 150) * Math.min(g.vw, g.vh) * 0.24) * z;
-      return [pose.ax + Math.sin(ang) * len, pose.ay - Math.cos(ang) * len, '#38BDF8'];
-    }
-    if (wd[2] >= 0.5) {
-      // Initial heading: step 0 spread direction, length scaled to initial reach
-      const ang = -p.initRot + pose.rot;
-      const len = Math.max(18 * z, Math.hypot(p.midX[Math.min(p.nSteps, maxIdx + 1)], p.midY[Math.min(p.nSteps, maxIdx + 1)]) * pose.scaleY * 0.65);
-      return [pose.ax + Math.sin(ang) * len, pose.ay - Math.cos(ang) * len, '#FB923C'];
-    }
-    // End point: direct vector from ignition to final midrib apex
-    const lastNode = Math.min(p.nSteps, maxIdx + 1);
-    const [ex, ey] = this.toMorphedScreenKm(p.midX[lastNode], p.midY[lastNode], pose);
-    return [ex, ey, '#FDBA74'];
   }
 
   // ---------- View 2: Flare (Size vs. Fire Power — Interior-Filled Fire Silhouettes) ----------

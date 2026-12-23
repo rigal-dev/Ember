@@ -128,8 +128,6 @@ export interface ViewState {
   progress: number;
   /** Show ERA5 wind-vector arrow on hover */
   showWeatherOverlay: boolean;
-  /** Show per-fire direction vector lines on the canvas (Wind / End point / Initial) */
-  showDirectionVectors: boolean;
   /** Show petiole, midrib & lateral leaf-vein branching lines inside each spread */
   showVenation: boolean;
 }

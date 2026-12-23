@@ -203,7 +203,7 @@ export default function App() {
   const [splitBy, setSplitBy] = useState<SplitKey>('regime');
   const [scale, setScale] = useState<ScaleMode>('real');
   const [directionBy, setDirectionBy] = useState<DirectionBasis>('endpoint');
-  const [showDirectionVectors, setShowDirectionVectors] = useState(false);
+  const [showDirectionLines, setShowDirectionLines] = useState(false);
   const [region, setRegion] = useState<RegionFilter>('all');
   const [regime, setRegime] = useState<DriverRegime | 'all'>('all');
   const [yearMin, setYearMin] = useState(MIN_YEAR);
@@ -281,8 +281,7 @@ export default function App() {
       filters,
       progress,
       showWeatherOverlay: true,
-      showDirectionVectors,
-      showVenation: true,
+      showVenation: showDirectionLines,
     });
     // First load: start the smooth chronological timelapse straight away (like Vortex)
     if (data.length > 0 && !autoPlayedRef.current) {
@@ -305,10 +304,9 @@ export default function App() {
       filters,
       progress,
       showWeatherOverlay: true,
-      showDirectionVectors,
-      showVenation: true,
+      showVenation: showDirectionLines,
     });
-  }, [mode, layout, splitBy, scale, directionBy, showDirectionVectors, filters, progress]);
+  }, [mode, layout, splitBy, scale, directionBy, showDirectionLines, filters, progress]);
 
   useEffect(() => {
     engineRef.current?.setIntensity(intensity);
@@ -606,10 +604,10 @@ export default function App() {
                   Show direction lines
                 </span>
                 <input
-                  id="toggle-direction-vectors"
+                  id="toggle-direction-lines"
                   type="checkbox"
-                  checked={showDirectionVectors}
-                  onChange={(e) => setShowDirectionVectors(e.target.checked)}
+                  checked={showDirectionLines}
+                  onChange={(e) => setShowDirectionLines(e.target.checked)}
                   className="h-3.5 w-3.5 cursor-pointer accent-orange-500"
                 />
               </label>
