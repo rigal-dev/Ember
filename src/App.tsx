@@ -203,6 +203,7 @@ export default function App() {
   const [splitBy, setSplitBy] = useState<SplitKey>('regime');
   const [scale, setScale] = useState<ScaleMode>('real');
   const [directionBy, setDirectionBy] = useState<DirectionBasis>('endpoint');
+  const [showDirectionVectors, setShowDirectionVectors] = useState(false);
   const [region, setRegion] = useState<RegionFilter>('all');
   const [regime, setRegime] = useState<DriverRegime | 'all'>('all');
   const [yearMin, setYearMin] = useState(MIN_YEAR);
@@ -270,7 +271,19 @@ export default function App() {
 
   useEffect(() => {
     engineRef.current?.setData(data);
-    engineRef.current?.setView({ mode, layout, splitBy, scale, directionBy, colorBy: 'frp', filters, progress, showWeatherOverlay: true, showVenation: true });
+    engineRef.current?.setView({
+      mode,
+      layout,
+      splitBy,
+      scale,
+      directionBy,
+      colorBy: 'frp',
+      filters,
+      progress,
+      showWeatherOverlay: true,
+      showDirectionVectors,
+      showVenation: true,
+    });
     // First load: start the smooth chronological timelapse straight away (like Vortex)
     if (data.length > 0 && !autoPlayedRef.current) {
       autoPlayedRef.current = true;
@@ -282,8 +295,20 @@ export default function App() {
   }, [data]);
 
   useEffect(() => {
-    engineRef.current?.setView({ mode, layout, splitBy, scale, directionBy, colorBy: 'frp', filters, progress, showWeatherOverlay: true, showVenation: true });
-  }, [mode, layout, splitBy, scale, directionBy, filters, progress]);
+    engineRef.current?.setView({
+      mode,
+      layout,
+      splitBy,
+      scale,
+      directionBy,
+      colorBy: 'frp',
+      filters,
+      progress,
+      showWeatherOverlay: true,
+      showDirectionVectors,
+      showVenation: true,
+    });
+  }, [mode, layout, splitBy, scale, directionBy, showDirectionVectors, filters, progress]);
 
   useEffect(() => {
     engineRef.current?.setIntensity(intensity);
@@ -572,6 +597,22 @@ export default function App() {
                 </span>
                 <Segmented label="Shape direction" value={directionBy} options={DIRECTION_OPTIONS} onChange={setDirectionBy} />
               </div>
+              <label
+                className={`flex cursor-pointer items-center justify-between rounded-lg bg-white/[0.03] px-2.5 py-1.5 ring-1 ring-white/10 transition hover:bg-white/[0.06] ${
+                  mode !== 'direct' && mode !== 'true' ? 'opacity-40' : ''
+                }`}
+              >
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
+                  Show direction lines
+                </span>
+                <input
+                  id="toggle-direction-vectors"
+                  type="checkbox"
+                  checked={showDirectionVectors}
+                  onChange={(e) => setShowDirectionVectors(e.target.checked)}
+                  className="h-3.5 w-3.5 cursor-pointer accent-orange-500"
+                />
+              </label>
             </div>
             <p className="text-[10px] leading-snug text-slate-500">
               {mode === 'direct'
